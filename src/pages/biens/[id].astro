@@ -39,7 +39,11 @@ const characteristics = property ? getCharacteristics(property) : [];
 // #endregion
 ---
 
-<Layout>
+<Layout
+  title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'}
+  description={intro}
+  transaction={property?.transaction}
+>
   <main class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
     {property ? (
       <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
