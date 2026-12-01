@@ -1,0 +1,2 @@
+/** « 3 chambres », « 1 chambre » : accorde le mot selon le nombre (0 et 1 sont au singulier en français) */
+export const count = (n: number, singular: string, plural = `${singular}s`) => `${n} ${n > 1 ? plural : singular}`;

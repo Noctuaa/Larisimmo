@@ -2,15 +2,21 @@
 // #region Astro frontmatter
 export const prerender = false;
 
-import properties from '@/data/biens.json';
-import type { Property } from '@/schemas/property';
-import { propertyTypeLabels } from '@/data/filterOptions';
 import Layout from '@/layouts/Layout.astro';
-import { dpeColors } from '@/data/dpeColors';
-import { getCharacteristics } from '@/data/propertyFields';
-import { equipementMeta } from '@/data/fieldMeta';
+
+import type { Property } from '@/schemas/property';
+import properties from '@/data/biens.json';
+import { propertyTypeLabels } from '@/data/filterOptions';
+import { equipementMeta, fieldMeta } from '@/data/fieldMeta';
+import { count } from '@/utils/format';
 
 const { id } = Astro.params;
+
+const { icon: SurfaceIcon } = fieldMeta.surface;
+const { icon: PiecesIcon } = fieldMeta.pieces;
+const { icon: ChambresIcon } = fieldMeta.chambres;
+const { icon: BainIcon } = fieldMeta.sallesDeBain;
+const { icon: MeubleIcon } = fieldMeta.meuble;
 
 // On cherche le bien dont l'id correspond à celui passé dans l'URL
 const property = (properties as Property[]).find((p) => p.id === id);
@@ -34,16 +40,10 @@ const formatPrice = (p: Property) => {
   return p.transaction === 'rent' ? `${formatted} € / mois` : `${formatted} €`;
 };
 
-// Les caractéristiques simples (surface, pièces…) : la page les parcourt en boucle
-const characteristics = property ? getCharacteristics(property) : [];
 // #endregion
 ---
 
-<Layout
-  title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'}
-  description={intro}
-  transaction={property?.transaction}
->
+<Layout title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'} description={intro} transaction={property?.transaction}>
   <main class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
     {property ? (
       <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
@@ -67,8 +67,12 @@ const characteristics = property ? getCharacteristics(property) : [];
               </ul>
             </div>
           </header>
+          {/* Description */}
           <section class="flex flex-col gap-2">
             <h1 class="text-xl font-bold text-gray-900 md:text-xl">{property.titre}</h1>
+            <p class="text-sm text-gray-500">
+              {count(property.pieces, 'pièce')} • {count(property.chambres, 'chambre')} • {property.surface}&nbsp;m²
+            </p>
             <p class="text-gray-600">{intro}</p>
             {suite.length > 0 && (
               <details class="group flex flex-col-reverse details-animated">
@@ -85,27 +89,47 @@ const characteristics = property ? getCharacteristics(property) : [];
             )}
           </section>
           <hr class="border-gray-200" />
+          {/* Caractéristiques et équipements */}
           <section class="flex flex-col gap-4">
             <h2 class="text-lg font-semibold text-gray-900">Caractéristiques</h2>
-            <dl class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-              {characteristics.map(({ icon: Icon, ...item }) => (
-                <div class="flex flex-col gap-1">
-                  <dt class="flex items-center gap-2 text-sm text-gray-500">
-                    <Icon class="size-4" aria-hidden="true" />
-                    {item.label}
-                  </dt>
-                  <dd class="font-medium text-gray-900">
-                    {item.kind === 'dpe' ? (
-                      <span class:list={['dpe-tag size-6', dpeColors[item.value]]} aria-label={`${item.label} ${item.value}`}>
-                        {item.value}
-                      </span>
-                    ) : (
-                      item.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>{' '}
+            <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-gray-600">
+              <div class="flex items-center gap-2">
+                <dt class="flex w-3/6 items-center gap-2">
+                  <SurfaceIcon class="size-4" aria-hidden="true" />
+                  {fieldMeta.surface.label}
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{property.surface}&nbsp;m²</dd>
+              </div>
+              <div class="flex items-center gap-2">
+                <dt class="flex w-3/6 items-center gap-2">
+                  <PiecesIcon class="size-4" aria-hidden="true" />
+                  {fieldMeta.pieces.label}
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{property.pieces}</dd>
+              </div>
+              <div class="flex items-center gap-2">
+                <dt class="flex w-3/6 items-center gap-2">
+                  <ChambresIcon class="size-4" aria-hidden="true" />
+                  {fieldMeta.chambres.label}
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{property.chambres}</dd>
+              </div>
+              <div class="flex items-center gap-2">
+                <dt class="flex w-3/6 items-center gap-2">
+                  <BainIcon class="size-4" aria-hidden="true" />
+                  {fieldMeta.sallesDeBain.label}
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{property.sallesDeBain}</dd>
+              </div>
+              <div class="flex items-center gap-2">
+                <dt class="flex w-3/6 items-center gap-2">
+                  <MeubleIcon class="size-4" aria-hidden="true" />
+                  {fieldMeta.meuble.label}
+                </dt>
+                <dd class="text-sm font-semibold text-gray-900">{property.meuble ? 'Oui' : 'Non'}</dd>
+              </div>
+            </dl>
+
             <h3 class="text-base font-semibold text-gray-900">Équipements</h3>
             <ul class="grid grid-cols-2 gap-x-6 gap-y-2 text-gray-600 sm:grid-cols-3">
               {property.equipements.map((equipement) => {
@@ -120,6 +144,7 @@ const characteristics = property ? getCharacteristics(property) : [];
             </ul>
           </section>
           <hr class="border-gray-200" />
+          {/* Performance */}
           <section class="flex flex-col gap-4">
             <h2 class="text-lg font-semibold text-gray-900">Performance énergétique</h2>
             <div class="grid gap-6 sm:grid-cols-2">
