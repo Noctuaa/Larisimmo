@@ -3,20 +3,16 @@
 export const prerender = false;
 
 import Layout from '@/layouts/Layout.astro';
+import PropertyDescription from '@/components/property/PropertyDescription.astro';
+import PropertyFeatures from '@/components/property/PropertyFeatures.astro';
+import PropertyEnergy from '@/components/property/PropertyEnergy.astro';
+import PropertyContact from '@/components/property/PropertyContact.astro';
 
 import type { Property } from '@/schemas/property';
 import properties from '@/data/biens.json';
 import { propertyTypeLabels } from '@/data/filterOptions';
-import { equipementMeta, fieldMeta } from '@/data/fieldMeta';
-import { count } from '@/utils/format';
 
 const { id } = Astro.params;
-
-const { icon: SurfaceIcon } = fieldMeta.surface;
-const { icon: PiecesIcon } = fieldMeta.pieces;
-const { icon: ChambresIcon } = fieldMeta.chambres;
-const { icon: BainIcon } = fieldMeta.sallesDeBain;
-const { icon: MeubleIcon } = fieldMeta.meuble;
 
 // On cherche le bien dont l'id correspond à celui passé dans l'URL
 const property = (properties as Property[]).find((p) => p.id === id);
@@ -24,8 +20,8 @@ const property = (properties as Property[]).find((p) => p.id === id);
 // Si aucun bien n'est trouvé, on renvoie une erreur 404
 if (!property) Astro.response.status = 404;
 
-// La description est en paragraphes séparés par une ligne vide : le premier reste visible, les suivants sont repliés (« Voir plus »)
-const [intro, ...suite] = property?.description.split('\n\n') ?? [];
+// Le premier paragraphe sert de description à la page (balise meta)
+const intro = property?.description.split('\n\n')[0];
 
 // Couleurs des étiquettes (même chose que sur la carte pour l'instant, on les partagera ensuite)
 const tagStyles: Record<string, string> = {
@@ -67,108 +63,14 @@ const formatPrice = (p: Property) => {
               </ul>
             </div>
           </header>
-          {/* Description */}
-          <section class="flex flex-col gap-2">
-            <h1 class="text-xl font-bold text-gray-900 md:text-xl">{property.titre}</h1>
-            <p class="text-sm text-gray-500">
-              {count(property.pieces, 'pièce')} • {count(property.chambres, 'chambre')} • {property.surface}&nbsp;m²
-            </p>
-            <p class="text-gray-600">{intro}</p>
-            {suite.length > 0 && (
-              <details class="group flex flex-col-reverse details-animated">
-                <summary class="cursor-pointer list-none text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
-                  <span class="group-open:hidden">Voir plus</span>
-                  <span class="hidden group-open:inline">Voir moins</span>
-                </summary>
-                <div class="flex flex-col gap-3 pb-3 text-gray-600">
-                  {suite.map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                </div>
-              </details>
-            )}
-          </section>
+          <PropertyDescription property={property} />
           <hr class="border-gray-200" />
-          {/* Caractéristiques et équipements */}
-          <section class="flex flex-col gap-4 text-sm text-gray-600">
-            <h2 class="text-lg font-semibold text-gray-900">Caractéristiques</h2>
-            <dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
-              <div class="flex items-center gap-2">
-                <dt class="flex w-3/6 items-center gap-2">
-                  <SurfaceIcon class="size-4" aria-hidden="true" />
-                  {fieldMeta.surface.label}
-                </dt>
-                <dd class="font-semibold text-gray-900">{property.surface}&nbsp;m²</dd>
-              </div>
-              <div class="flex items-center gap-2">
-                <dt class="flex w-3/6 items-center gap-2">
-                  <PiecesIcon class="size-4" aria-hidden="true" />
-                  {fieldMeta.pieces.label}
-                </dt>
-                <dd class="font-semibold text-gray-900">{property.pieces}</dd>
-              </div>
-              <div class="flex items-center gap-2">
-                <dt class="flex w-3/6 items-center gap-2">
-                  <ChambresIcon class="size-4" aria-hidden="true" />
-                  {fieldMeta.chambres.label}
-                </dt>
-                <dd class="font-semibold text-gray-900">{property.chambres}</dd>
-              </div>
-              <div class="flex items-center gap-2">
-                <dt class="flex w-3/6 items-center gap-2">
-                  <BainIcon class="size-4" aria-hidden="true" />
-                  {fieldMeta.sallesDeBain.label}
-                </dt>
-                <dd class="font-semibold text-gray-900">{property.sallesDeBain}</dd>
-              </div>
-              <div class="flex items-center gap-2">
-                <dt class="flex w-3/6 items-center gap-2">
-                  <MeubleIcon class="size-4" aria-hidden="true" />
-                  {fieldMeta.meuble.label}
-                </dt>
-                <dd class="font-semibold text-gray-900">{property.meuble ? 'Oui' : 'Non'}</dd>
-              </div>
-            </dl>
-
-            <h3 class="mt-2 text-base font-semibold text-gray-900">Équipements</h3>
-            <ul class="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-              {property.equipements.map((equipement) => {
-                const { icon: Icon, label } = equipementMeta[equipement];
-                return (
-                  <li class="flex items-center gap-2">
-                    <Icon class="size-4" aria-hidden="true" />
-                    {label}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          <PropertyFeatures property={property} />
           <hr class="border-gray-200" />
-          {/* Performance */}
-          <section class="flex flex-col gap-4">
-            <h2 class="text-lg font-semibold text-gray-900">Performance énergétique</h2>
-            <div class="grid gap-6 sm:grid-cols-2">
-              <div class="flex flex-col gap-2">
-                <h3 class="text-base font-semibold text-gray-900">DPE (consommation d'énergie)</h3>
-                <div class="h-8 rounded bg-gray-100">{/* l'échelle du DPE viendra ici */}</div>
-              </div>
-              <div class="flex flex-col gap-2">
-                <h3 class="text-base font-semibold text-gray-900">GES (émissions de gaz à effet de serre)</h3>
-                <div class="h-8 rounded bg-gray-100">{/* l'échelle du GES viendra ici */}</div>
-              </div>
-            </div>
-          </section>
+          <PropertyEnergy />
           <hr class="border-gray-200" />
         </article>
-
-        <aside class="lg:sticky lg:top-[calc(var(--nav-height)+1rem)] lg:self-start">
-          <div class="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-6 shadow-md">
-            <p class="font-semibold text-gray-900">Ce bien vous intéresse ?</p>
-            <button type="button" disabled class="btn btn-primary cursor-not-allowed opacity-50">
-              Contacter
-            </button>
-          </div>
-        </aside>
+        <PropertyContact />
       </div>
     ) : (
       <h1 class="text-3xl font-bold">Bien introuvable</h1>
