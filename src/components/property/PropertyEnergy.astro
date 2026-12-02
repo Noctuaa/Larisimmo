@@ -13,15 +13,15 @@ const { property } = Astro.props;
 // #endregion
 ---
 
-<section class="flex flex-col gap-4">
+<section class="flex flex-col gap-4 text-sm text-gray-600">
   <h2 class="text-lg font-semibold text-gray-900">Performance énergétique</h2>
   <div class="grid gap-6 sm:grid-cols-2">
     <div class="flex flex-col gap-2">
-      <h3 class="text-sm font-semibold text-gray-900">DPE (consommation d'énergie)</h3>
+      <h3>DPE (consommation d'énergie)</h3>
       <EnergyScale label="DPE" value={property.dpe} colors={dpeColors} />
     </div>
     <div class="flex flex-col gap-2">
-      <h3 class="text-sm text-gray-900">GES (émissions de gaz à effet de serre)</h3>
+      <h3>GES (émissions de gaz à effet de serre)</h3>
       <EnergyScale label="GES" value={property.ges} colors={gesColors} />
     </div>
   </div>
