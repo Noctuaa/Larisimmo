@@ -2,7 +2,7 @@
   import { computed } from 'vue';
   import { useStore } from '@nanostores/vue';
   import { $filters } from '@/stores/filters';
-  import { dpeColors } from '@/data/dpeColors';
+  import { dpeColors } from '@/data/energyColors';
   import { type Dpe } from '@/schemas/property';
 
   const { options = [], selected = '' } = defineProps<{

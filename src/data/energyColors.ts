@@ -10,3 +10,14 @@ export const dpeColors: Record<Dpe, string> = {
   F: 'bg-orange-500 text-gray-900',
   G: 'bg-red-600 text-white',
 };
+
+/** Couleur de chaque classe GES (émissions) : A = bleu clair, G = presque noir */
+export const gesColors: Record<Dpe, string> = {
+  A: 'bg-sky-100 text-gray-900',
+  B: 'bg-sky-200 text-gray-900',
+  C: 'bg-sky-300 text-gray-900',
+  D: 'bg-sky-500 text-gray-900',
+  E: 'bg-blue-700 text-white',
+  F: 'bg-blue-900 text-white',
+  G: 'bg-slate-900 text-white',
+};

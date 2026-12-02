@@ -26,6 +26,7 @@
       "underfloor_heating"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [
       "Nouveau"
     ],
@@ -58,6 +59,7 @@
       "attic"
     ],
     "dpe": "D",
+    "ges": "C",
     "etiquettes": [
       "Nouveau",
       "Coup de cœur"
@@ -91,6 +93,7 @@
       "equipped_kitchen"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [
       "Bon plan"
     ],
@@ -120,6 +123,7 @@
       "elevator"
     ],
     "dpe": "B",
+    "ges": "C",
     "etiquettes": [
       "Nouveau"
     ],
@@ -152,6 +156,7 @@
       "attic"
     ],
     "dpe": "B",
+    "ges": "B",
     "etiquettes": [
       "Coup de cœur"
     ],
@@ -183,6 +188,7 @@
       "underfloor_heating"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [
       "Nouveau"
     ],
@@ -216,6 +222,7 @@
       "equipped_kitchen"
     ],
     "dpe": "F",
+    "ges": "E",
     "etiquettes": [
       "Nouveau"
     ],
@@ -247,6 +254,7 @@
       "fireplace"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -275,6 +283,7 @@
       "garden"
     ],
     "dpe": "A",
+    "ges": "B",
     "etiquettes": [
       "Coup de cœur"
     ],
@@ -306,6 +315,7 @@
       "terrace"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -337,6 +347,7 @@
       "equipped_kitchen"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -366,6 +377,7 @@
       "attic"
     ],
     "dpe": "B",
+    "ges": "A",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -396,6 +408,7 @@
       "elevator"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [
       "Coup de cœur"
     ],
@@ -428,6 +441,7 @@
       "terrace"
     ],
     "dpe": "D",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -458,6 +472,7 @@
       "equipped_kitchen"
     ],
     "dpe": "D",
+    "ges": "D",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -487,6 +502,7 @@
       "underfloor_heating"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -518,6 +534,7 @@
       "attic"
     ],
     "dpe": "F",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -547,6 +564,7 @@
       "air_conditioning"
     ],
     "dpe": "D",
+    "ges": "D",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -576,6 +594,7 @@
       "equipped_kitchen"
     ],
     "dpe": "A",
+    "ges": "B",
     "etiquettes": [
       "Nouveau"
     ],
@@ -608,6 +627,7 @@
       "attic"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -639,6 +659,7 @@
       "underfloor_heating"
     ],
     "dpe": "A",
+    "ges": "A",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -667,6 +688,7 @@
       "cellar"
     ],
     "dpe": "B",
+    "ges": "A",
     "etiquettes": [
       "Bon plan"
     ],
@@ -700,6 +722,7 @@
       "equipped_kitchen"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -728,6 +751,7 @@
       "elevator"
     ],
     "dpe": "F",
+    "ges": "G",
     "etiquettes": [
       "Bon plan"
     ],
@@ -760,6 +784,7 @@
       "cellar"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -790,6 +815,7 @@
       "underfloor_heating"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [
       "Nouveau"
     ],
@@ -823,6 +849,7 @@
       "equipped_kitchen"
     ],
     "dpe": "B",
+    "ges": "A",
     "etiquettes": [
       "Coup de cœur"
     ],
@@ -855,6 +882,7 @@
       "garden"
     ],
     "dpe": "C",
+    "ges": "C",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -885,6 +913,7 @@
       "air_conditioning"
     ],
     "dpe": "C",
+    "ges": "D",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -915,6 +944,7 @@
       "air_conditioning"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -945,6 +975,7 @@
       "equipped_kitchen"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -976,6 +1007,7 @@
       "attic"
     ],
     "dpe": "D",
+    "ges": "C",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1005,6 +1037,7 @@
       "elevator"
     ],
     "dpe": "B",
+    "ges": "B",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1033,6 +1066,7 @@
       "terrace"
     ],
     "dpe": "A",
+    "ges": "B",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1064,6 +1098,7 @@
       "equipped_kitchen"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1093,6 +1128,7 @@
       "underfloor_heating"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1123,6 +1159,7 @@
       "pool"
     ],
     "dpe": "C",
+    "ges": "B",
     "etiquettes": [
       "Nouveau"
     ],
@@ -1155,6 +1192,7 @@
       "elevator"
     ],
     "dpe": "F",
+    "ges": "F",
     "etiquettes": [],
     "statut": "disponible"
   },
@@ -1187,6 +1225,7 @@
       "equipped_kitchen"
     ],
     "dpe": "C",
+    "ges": "D",
     "etiquettes": [
       "Bon plan"
     ],
@@ -1219,6 +1258,7 @@
       "attic"
     ],
     "dpe": "E",
+    "ges": "E",
     "etiquettes": [],
     "statut": "disponible"
   }

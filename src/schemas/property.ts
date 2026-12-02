@@ -50,6 +50,7 @@ export const propertySchema = z.object({
   photos: z.array(z.object({ compacte: z.string(), grande: z.string() })),
   equipements: z.array(equipementSchema),
   dpe: dpeSchema,
+  ges: dpeSchema,
   etiquettes: z.array(tagSchema),
   statut: statusSchema,
 });
