@@ -3,6 +3,7 @@
 export const prerender = false;
 
 import Layout from '@/layouts/Layout.astro';
+import PropertyBreadcrumb from '@/components/property/PropertyBreadcrumb.astro';
 import PropertyDescription from '@/components/property/PropertyDescription.astro';
 import PropertyFeatures from '@/components/property/PropertyFeatures.astro';
 import PropertyEnergy from '@/components/property/PropertyEnergy.astro';
@@ -42,36 +43,39 @@ const formatPrice = (p: Property) => {
 <Layout title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'} description={intro} transaction={property?.transaction}>
   <main class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
     {property ? (
-      <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
-        <article class="flex flex-col gap-9">
-          <img
-            src={property.photos[0].grande}
-            alt={`Photo de ${property.titre}`}
-            fetchpriority="high"
-            class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-video"
-          />
-          <header class="flex flex-col gap-3">
-            <p class="font-bold text-accent">
-              {propertyTypeLabels[property.type]} à {property.transaction === 'rent' ? 'louer' : 'vendre'}{' '}
-            </p>
-            <div class="flex gap-3 flex-wrap">
-              <p class="text-xl font-bold text-primary">{formatPrice(property)}</p>
-              <ul class="flex flex-wrap items-center gap-2">
-                {property.etiquettes.map((tag) => (
-                  <li class:list={['rounded-full px-3 py-1 text-xs font-semibold', tagStyles[tag]]}>{tag}</li>
-                ))}
-              </ul>
-            </div>
-          </header>
-          <PropertyDescription property={property} />
-          <hr class="border-gray-200" />
-          <PropertyFeatures property={property} />
-          <hr class="border-gray-200" />
-          <PropertyEnergy property={property} />
-          <hr class="border-gray-200" />
-        </article>
-        <PropertyContact />
-      </div>
+      <>
+        <PropertyBreadcrumb property={property} />
+        <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+          <article class="flex flex-col gap-9">
+            <img
+              src={property.photos[0].grande}
+              alt={`Photo de ${property.titre}`}
+              fetchpriority="high"
+              class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-video"
+            />
+            <header class="flex flex-col gap-3">
+              <p class="font-bold text-accent">
+                {propertyTypeLabels[property.type]} à {property.transaction === 'rent' ? 'louer' : 'vendre'}{' '}
+              </p>
+              <div class="flex gap-3 flex-wrap">
+                <p class="text-xl font-bold text-primary">{formatPrice(property)}</p>
+                <ul class="flex flex-wrap items-center gap-2">
+                  {property.etiquettes.map((tag) => (
+                    <li class:list={['rounded-full px-3 py-1 text-xs font-semibold', tagStyles[tag]]}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </header>
+            <PropertyDescription property={property} />
+            <hr class="border-gray-200" />
+            <PropertyFeatures property={property} />
+            <hr class="border-gray-200" />
+            <PropertyEnergy property={property} />
+            <hr class="border-gray-200" />
+          </article>
+          <PropertyContact />
+        </div>
+      </>
     ) : (
       <h1 class="text-3xl font-bold">Bien introuvable</h1>
     )}
