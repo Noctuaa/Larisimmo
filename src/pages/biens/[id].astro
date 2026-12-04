@@ -41,7 +41,7 @@ const formatPrice = (p: Property) => {
 ---
 
 <Layout title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'} description={intro} transaction={property?.transaction}>
-  <main class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
+  <div class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
     {property ? (
       <>
         <PropertyBreadcrumb property={property} />
@@ -79,5 +79,5 @@ const formatPrice = (p: Property) => {
     ) : (
       <h1 class="text-3xl font-bold">Bien introuvable</h1>
     )}
-  </main>
+  </div>
 </Layout>
