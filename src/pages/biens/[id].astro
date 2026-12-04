@@ -18,11 +18,11 @@ const { id } = Astro.params;
 // On cherche le bien dont l'id correspond à celui passé dans l'URL
 const property = (properties as Property[]).find((p) => p.id === id);
 
-// Si aucun bien n'est trouvé, on renvoie une erreur 404
-if (!property) Astro.response.status = 404;
+// Si aucun bien n'est trouvé, on affiche la page 404
+if (!property) return Astro.rewrite('/404');
 
 // Le premier paragraphe sert de description à la page (balise meta)
-const intro = property?.description.split('\n\n')[0];
+const intro = property.description.split('\n\n')[0];
 
 // Couleurs des étiquettes (même chose que sur la carte pour l'instant, on les partagera ensuite)
 const tagStyles: Record<string, string> = {
@@ -40,44 +40,38 @@ const formatPrice = (p: Property) => {
 // #endregion
 ---
 
-<Layout title={property ? `${property.titre} — Larisimmo` : 'Bien introuvable — Larisimmo'} description={intro} transaction={property?.transaction}>
+<Layout title={`${property.titre} — Larisimmo`} description={intro} transaction={property.transaction}>
   <div class="container pt-[calc(var(--nav-height)+3rem)] pb-12">
-    {property ? (
-      <>
-        <PropertyBreadcrumb property={property} />
-        <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
-          <article class="flex flex-col gap-9">
-            <img
-              src={property.photos[0].grande}
-              alt={`Photo de ${property.titre}`}
-              fetchpriority="high"
-              class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-video"
-            />
-            <header class="flex flex-col gap-3">
-              <p class="font-bold text-accent">
-                {propertyTypeLabels[property.type]} à {property.transaction === 'rent' ? 'louer' : 'vendre'}{' '}
-              </p>
-              <div class="flex gap-3 flex-wrap">
-                <p class="text-xl font-bold text-primary">{formatPrice(property)}</p>
-                <ul class="flex flex-wrap items-center gap-2">
-                  {property.etiquettes.map((tag) => (
-                    <li class:list={['rounded-full px-3 py-1 text-xs font-semibold', tagStyles[tag]]}>{tag}</li>
-                  ))}
-                </ul>
-              </div>
-            </header>
-            <PropertyDescription property={property} />
-            <hr class="border-gray-200" />
-            <PropertyFeatures property={property} />
-            <hr class="border-gray-200" />
-            <PropertyEnergy property={property} />
-            <hr class="border-gray-200" />
-          </article>
-          <PropertyContact />
-        </div>
-      </>
-    ) : (
-      <h1 class="text-3xl font-bold">Bien introuvable</h1>
-    )}
+    <PropertyBreadcrumb property={property} />
+    <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+      <article class="flex flex-col gap-9">
+        <img
+          src={property.photos[0].grande}
+          alt={`Photo de ${property.titre}`}
+          fetchpriority="high"
+          class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-video"
+        />
+        <header class="flex flex-col gap-3">
+          <p class="font-bold text-accent">
+            {`${propertyTypeLabels[property.type]} à ${property.transaction === 'rent' ? 'louer' : 'vendre'}`}
+          </p>
+          <div class="flex gap-3 flex-wrap">
+            <p class="text-xl font-bold text-primary">{formatPrice(property)}</p>
+            <ul class="flex flex-wrap items-center gap-2">
+              {property.etiquettes.map((tag) => (
+                <li class:list={['rounded-full px-3 py-1 text-xs font-semibold', tagStyles[tag]]}>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
+        <PropertyDescription property={property} />
+        <hr class="border-gray-200" />
+        <PropertyFeatures property={property} />
+        <hr class="border-gray-200" />
+        <PropertyEnergy property={property} />
+        <hr class="border-gray-200" />
+      </article>
+      <PropertyContact />
+    </div>
   </div>
 </Layout>
