@@ -1,0 +1,38 @@
+---
+// #region Astro frontmatter
+import type { Property } from '@/schemas/property';
+
+interface Props {
+  property: Property;
+}
+
+const { property } = Astro.props;
+
+const listUrl = `/biens?transaction=${property.transaction}`;
+
+// #endregion
+---
+
+<nav aria-label="Fil d'Ariane" class="mb-3 ml-1 text-xs text-primary">
+  <ol class="flex flex-wrap items-center gap-2">
+    <li>
+      <a href="/" class="hover:underline">
+        Accueil
+      </a>
+    </li>
+    <li aria-hidden="true">›</li>
+    <li>
+      <a href={listUrl} class="hover:underline">
+        {property.transaction === 'rent' ? 'Location' : 'Vente'}
+      </a>
+    </li>
+    <li aria-hidden="true">›</li>
+    <li>
+      <a href={`${listUrl}&city=${encodeURIComponent(property.ville)}`} class="hover:underline">
+        {property.ville}
+      </a>
+    </li>
+    <li aria-hidden="true">›</li>
+    <li aria-current="page">{property.titre}</li>
+  </ol>
+</nav>

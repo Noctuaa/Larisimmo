@@ -1,0 +1,73 @@
+---
+// #region Frontmatter
+import type { Property } from '@/schemas/property';
+import { equipementMeta, fieldMeta } from '@/data/fieldMeta';
+
+interface Props {
+  property: Property;
+}
+
+const { property } = Astro.props;
+
+const { icon: SurfaceIcon } = fieldMeta.surface;
+const { icon: PiecesIcon } = fieldMeta.pieces;
+const { icon: ChambresIcon } = fieldMeta.chambres;
+const { icon: BainIcon } = fieldMeta.sallesDeBain;
+const { icon: MeubleIcon } = fieldMeta.meuble;
+
+// #endregion
+---
+
+<section class="flex flex-col gap-4 text-sm text-gray-600">
+  <h2 class="text-lg font-semibold text-gray-900">Caractéristiques</h2>
+  <dl class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+    <div class="flex items-center gap-2">
+      <dt class="flex w-3/6 items-center gap-2">
+        <SurfaceIcon class="size-4" aria-hidden="true" />
+        {fieldMeta.surface.label}
+      </dt>
+      <dd class="font-semibold text-gray-900">{property.surface}&nbsp;m²</dd>
+    </div>
+    <div class="flex items-center gap-2">
+      <dt class="flex w-3/6 items-center gap-2">
+        <PiecesIcon class="size-4" aria-hidden="true" />
+        {fieldMeta.pieces.label}
+      </dt>
+      <dd class="font-semibold text-gray-900">{property.pieces}</dd>
+    </div>
+    <div class="flex items-center gap-2">
+      <dt class="flex w-3/6 items-center gap-2">
+        <ChambresIcon class="size-4" aria-hidden="true" />
+        {fieldMeta.chambres.label}
+      </dt>
+      <dd class="font-semibold text-gray-900">{property.chambres}</dd>
+    </div>
+    <div class="flex items-center gap-2">
+      <dt class="flex w-3/6 items-center gap-2">
+        <BainIcon class="size-4" aria-hidden="true" />
+        {fieldMeta.sallesDeBain.label}
+      </dt>
+      <dd class="font-semibold text-gray-900">{property.sallesDeBain}</dd>
+    </div>
+    <div class="flex items-center gap-2">
+      <dt class="flex w-3/6 items-center gap-2">
+        <MeubleIcon class="size-4" aria-hidden="true" />
+        {fieldMeta.meuble.label}
+      </dt>
+      <dd class="font-semibold text-gray-900">{property.meuble ? 'Oui' : 'Non'}</dd>
+    </div>
+  </dl>
+
+  <h3 class="mt-2 text-base font-semibold text-gray-900">Équipements</h3>
+  <ul class="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
+    {property.equipements.map((equipement) => {
+      const { icon: Icon, label } = equipementMeta[equipement];
+      return (
+        <li class="flex items-center gap-2">
+          <Icon class="size-4" aria-hidden="true" />
+          {label}
+        </li>
+      );
+    })}
+  </ul>
+</section>

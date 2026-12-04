@@ -1,10 +1,27 @@
 ---
+// #region Frontmatter
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/plus-jakarta-sans';
-import '../assets/styles/global.css';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
-import BackToTop from '../components/ui/BackToTop.astro';
+import '@/assets/styles/global.css';
+
+import type { Transaction } from '@/schemas/property';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import BackToTop from '@/components/ui/BackToTop.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  transaction?: Transaction;
+}
+
+const {
+  title = 'Larisimmo — Trouvez le bien qui vous ressemble',
+  description = 'Larisimmo : achat et location de maisons, appartements et chalets.',
+  transaction,
+} = Astro.props;
+
+// #endregion
 ---
 
 <!doctype html>
@@ -15,11 +32,12 @@ import BackToTop from '../components/ui/BackToTop.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>Larisimmo — Trouvez le bien qui vous ressemble</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <ClientRouter />
   </head>
   <body class="flex min-h-screen flex-col bg-background font-sans">
-    <Header />
+    <Header transaction={transaction} />
     <main class="flex-1">
       <slot />
     </main>
@@ -27,15 +45,6 @@ import BackToTop from '../components/ui/BackToTop.astro';
     <BackToTop />
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>
 
 <script>
   document.addEventListener('astro:before-swap', (event) => {
@@ -51,4 +60,3 @@ import BackToTop from '../components/ui/BackToTop.astro';
     });
   });
 </script>
-

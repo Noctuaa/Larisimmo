@@ -2,7 +2,7 @@
   import { computed } from 'vue';
   import type { Property } from '@/schemas/property';
   import { rulerIcon, bedDoubleIcon, bathIcon } from '../../utils/propertyIcons';
-  import { dpeColors } from '../../data/dpeColors';
+  import { dpeColors } from '../../data/energyColors';
   import { propertyTypeLabels } from '@/data/filterOptions';
 
   const props = defineProps<{ property: Property }>();

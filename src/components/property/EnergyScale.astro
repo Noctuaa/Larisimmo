@@ -1,0 +1,19 @@
+---
+// #region Frontmatter
+import { dpeSchema, type Dpe } from '@/schemas/property';
+
+interface Props {
+  label: string;
+  value: Dpe;
+  colors: Record<Dpe, string>;
+}
+
+const { label, value, colors } = Astro.props;
+// #endregion
+---
+
+<div class="flex items-center gap-0.5" role="img" aria-label={`${label} : classe ${value} sur une échelle de A à G`}>
+  {dpeSchema.options.map((letter) => (
+    <span class:list={['dpe-tag', colors[letter], letter === value ? 'size-10 text-base' : 'size-8 opacity-35']}>{letter}</span>
+  ))}
+</div>

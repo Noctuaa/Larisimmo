@@ -32,7 +32,7 @@ const countLabel = `${total} bien${total > 1 ? 's' : ''} trouvé${total > 1 ? 's
     <SearchForm client:load transition:persist="search-form" filters={filters} total={total} />
   </div>
 
-  <main class="container py-12">
+  <div class="container py-12">
     <div class="mb-8">
       <p class="text-sm font-semibold text-accent">À la une</p>
       <h1 class="mt-2 text-3xl font-bold text-gray-900">Tous les biens</h1>
@@ -56,7 +56,7 @@ const countLabel = `${total} bien${total > 1 ? 's' : ''} trouvé${total > 1 ? 's
         ))}
       </nav>
     )}
-  </main>
+  </div>
 </Layout>
 
 <script>
