@@ -1,0 +1,16 @@
+---
+// #region Frontmatter
+import Layout from '@/layouts/Layout.astro';
+// #endregion
+---
+
+<Layout title="Page introuvable — Larisimmo">
+  <div class="container flex min-h-svh flex-col items-center justify-center gap-4 text-center">
+    <p class="text-5xl font-bold text-accent">404</p>
+    <h1 class="text-3xl font-bold text-gray-900">Cette page n'existe pas</h1>
+    <p class="max-w-md text-gray-600">Le lien est peut-être erroné, ou le bien n'est plus disponible.</p>
+    <a href="/biens" class="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">
+      Voir les biens
+    </a>
+  </div>
+</Layout>
