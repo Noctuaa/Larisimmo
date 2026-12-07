@@ -17,6 +17,18 @@
       {
         "compacte": "/images/biens/bien-1.jpg",
         "grande": "/images/biens/bien-1.jpg"
+      },
+      {
+        "compacte": "/images/biens/bien-2.jpg",
+        "grande": "/images/biens/bien-2.jpg"
+      },
+      {
+        "compacte": "/images/biens/bien-3.jpg",
+        "grande": "/images/biens/bien-3.jpg"
+      },
+      {
+        "compacte": "/images/biens/bien-4.jpg",
+        "grande": "/images/biens/bien-4.jpg"
       }
     ],
     "equipements": [
