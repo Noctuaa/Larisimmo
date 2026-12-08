@@ -44,7 +44,9 @@
     <ul
       ref="track"
       role="list"
-      class="flex snap-x snap-mandatory overflow-x-auto scrollbar-none max-md:rounded-none md:rounded-2xl"
+      tabindex="0"
+      :aria-label="`Photos de ${title}`"
+      class="flex snap-x snap-mandatory overflow-x-auto scrollbar-none max-md:rounded-none md:rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       @scroll="onScroll">
       <li v-for="(photo, i) in photos" :key="photo.grande" class="w-full flex-none snap-center snap-always">
         <img
