@@ -2,13 +2,10 @@
 import { computed, ref, watch } from 'vue';
 import { ChevronLeft, ChevronRight } from '@lucide/vue';
 import type { Property } from '@/schemas/property';
+import PhotoCarouselThumbs from '@/components/ui/carousel/PhotoCarouselThumbs.vue';
 
 // fullscreen : le carrousel est affiché dans la lightbox (plus de clic pour ouvrir, photo entière)
-const {
-   photos,
-   title,
-   fullscreen = false,
-} = defineProps<{
+const { photos, title, fullscreen = false } = defineProps<{
    photos: Property['photos'];
    title: string;
    fullscreen?: boolean;
@@ -17,21 +14,15 @@ const {
 const track = ref<HTMLUListElement | null>(null);
 const index = ref(0);
 
-// Quand le carrousel change d'endroit (Teleport), le navigateur remet sa bande à zéro :
-// on la replace sur la photo courante, sans animation. « post » = après le déplacement dans le DOM.
-watch(
-   () => fullscreen,
-   () => {
-      track.value?.scrollTo({ left: track.value.offsetWidth * index.value, behavior: 'instant' });
-   },
-   { flush: 'post' },
+// Le parent (PropertyGallery) déplace le carrousel avec Teleport : le navigateur remet alors sa bande à zéro.
+// On la replace sur la photo courante, sans animation. « post » = après le déplacement dans le DOM.
+watch(() => fullscreen, () => {
+   track.value?.scrollTo({ left: track.value.offsetWidth * index.value, behavior: 'instant' });
+}, { flush: 'post' },
 );
 
 const goTo = (i: number) => {
-   track.value?.scrollTo({
-      left: track.value!.offsetWidth * i,
-      behavior: 'smooth',
-   });
+   track.value?.scrollTo({ left: track.value!.offsetWidth * i, behavior: 'smooth', });
 };
 
 const next = () => goTo((index.value + 1) % photos.length);
@@ -46,13 +37,14 @@ const hasMultiplePhotos = computed(() => photos.length > 1);
 
 <template>
    <div class="group relative" :data-lightbox="fullscreen || undefined">
-
       <div class="relative">
-         <button v-if="hasMultiplePhotos" type="button" aria-label="Photo précédente" class="gallery-arrow left-3"
+         <button v-if="hasMultiplePhotos" type="button" aria-label="Photo précédente" class="absolute top-1/2 left-3 flex size-11 -translate-y-1/2 items-center justify-center rounded-full
+            bg-white/90 text-gray-700 shadow hover:bg-white [@media(hover:none)]:hidden"
             @click="prev">
             <ChevronLeft />
          </button>
-         <button v-if="hasMultiplePhotos" type="button" aria-label="Photo suivante" class="gallery-arrow right-3"
+         <button v-if="hasMultiplePhotos" type="button" aria-label="Photo suivante" class="absolute top-1/2 right-3 flex size-11 -translate-y-1/2 items-center justify-center rounded-full
+            bg-white/90 text-gray-700 shadow hover:bg-white [@media(hover:none)]:hidden"
             @click="next">
             <ChevronRight />
          </button>
@@ -61,7 +53,6 @@ const hasMultiplePhotos = computed(() => photos.length > 1);
             group-data-lightbox:right-auto group-data-lightbox:left-1/2 group-data-lightbox:-translate-x-1/2">
             {{ index + 1 }} / {{ photos.length }}
          </p>
-
 
          <ul ref="track" role="list" tabindex="0" :aria-label="`Photos de ${title}`"
             class="flex snap-x snap-mandatory overflow-x-auto scrollbar-none max-md:rounded-none md:rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
@@ -80,22 +71,6 @@ const hasMultiplePhotos = computed(() => photos.length > 1);
             </li>
          </ul>
       </div>
-
-
-
-      <!-- Gallery de toute les photos -->
-      <ul v-if="hasMultiplePhotos" role="list" class="gallery-thumbs pointer-events-none absolute inset-x-0 bottom-0 hidden overflow-x-auto rounded-b-2xl bg-white/30 backdrop-blur md:flex 
-      group-data-lightbox:static group-data-lightbox:mt-3 group-data-lightbox:justify-center group-data-lightbox:gap-2 group-data-lightbox:rounded-none group-data-lightbox:bg-transparent 
-      group-data-lightbox:opacity-100 group-data-lightbox:backdrop-blur-none">
-         <li v-for="(photo, i) in photos" :key="photo.compacte" class="pointer-events-auto flex-none">
-            <button type="button" :aria-label="`Voir la photo ${i + 1}`"
-               :aria-current="i === index ? 'true' : undefined"
-               class="block overflow-hidden rounded-lg border-2 transition"
-               :class="i === index ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'"
-               @click="goTo(i)">
-               <img :src="photo.compacte" alt="" loading="lazy" class="aspect-4/3 w-20 object-cover" />
-            </button>
-         </li>
-      </ul>
+      <PhotoCarouselThumbs v-if="hasMultiplePhotos" :photos="photos" :index="index" @select="goTo" />
    </div>
 </template>
