@@ -65,7 +65,7 @@ const hasMultiplePhotos = computed(() => photos.length > 1);
                   <img :src="photo.grande" :alt="`Photo ${i + 1} de ${title}`"
                      :fetchpriority="i === 0 ? 'high' : 'auto'" :loading="i === 0 ? 'eager' : 'lazy'"
                      class="aspect-4/3 w-full object-cover md:aspect-video
-                     group-data-lightbox:aspect-auto group-data-lightbox:h-[min(65dvh,46rem)] group-data-lightbox:w-auto
+                     group-data-lightbox:aspect-auto group-data-lightbox:h-[min(65dvh,46rem,60vw)] group-data-lightbox:w-auto
                      group-data-lightbox:max-w-full group-data-lightbox:mx-auto group-data-lightbox:object-contain group-data-lightbox:rounded-2xl" />
                </component>
             </li>
