@@ -1,6 +1,7 @@
 ---
 // #region Frontmatter
 import type { Property } from '@/schemas/property';
+import { propertyTypeLabels } from '@/data/filterOptions';
 import { count } from '@/utils/format';
 
 interface Props {
@@ -11,9 +12,33 @@ const { property } = Astro.props;
 
 // La description est en paragraphes séparés par une ligne vide : le premier reste visible, les suivants sont repliés
 const [intro, ...suite] = property.description.split('\n\n');
+
+// Couleurs des étiquettes (même chose que sur la carte pour l'instant, on les partagera ensuite)
+const tagStyles: Record<string, string> = {
+  Nouveau: 'bg-primary text-white',
+  'Bon plan': 'bg-emerald-500 text-white',
+  'Coup de cœur': 'bg-rose-500 text-white',
+};
+
+// Prix avec « / mois » en location
+const formatPrice = (p: Property) => {
+  const formatted = p.prix.toLocaleString('fr-FR');
+  return p.transaction === 'rent' ? `${formatted} € / mois` : `${formatted} €`;
+};
 ---
 
 <section class="flex flex-col gap-2">
+  <header class="mb-2 flex flex-col gap-3">
+    <p class="font-bold text-accent">{`${propertyTypeLabels[property.type]} à ${property.transaction === 'rent' ? 'louer' : 'vendre'}`}</p>
+    <div class="flex gap-3 flex-wrap">
+      <p class="text-xl font-bold text-primary">{formatPrice(property)}</p>
+      <ul class="flex flex-wrap items-center gap-2">
+        {property.etiquettes.map((tag) => (
+          <li class:list={['rounded-full px-3 py-1 text-xs font-semibold', tagStyles[tag]]}>{tag}</li>
+        ))}
+      </ul>
+    </div>
+  </header>
   <h1 class="text-xl font-bold text-gray-900 md:text-xl">{property.titre}</h1>
   <p class="text-sm text-gray-500">{`${count(property.pieces, 'pièce')} • ${count(property.chambres, 'chambre')} • ${property.surface}\u00a0m²`}</p>
   <p class="text-gray-600">{intro}</p>
