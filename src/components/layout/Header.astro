@@ -1,4 +1,5 @@
 ---
+// #region Astro frontmatter
 import type { Transaction } from '@/schemas/property';
 
 interface Props {
@@ -28,9 +29,13 @@ const isActive = (href: string) => {
   const linkTransaction = url.searchParams.get('transaction');
   return !linkTransaction || linkTransaction === currentTransaction;
 };
+// #endregion
 ---
 
-<header id="site-header" class="fixed inset-x-0 top-0 z-50 h-(--nav-height) border-b border-gray-100 bg-background backdrop-blur">
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 h-(--nav-height) border-b border-gray-100 bg-background backdrop-blur transition-shadow
+  data-scrolled:shadow-md">
   <div class="container flex h-full items-center justify-between">
     <a href="/" class="text-xl font-bold text-primary">
       Larisimmo
@@ -39,8 +44,7 @@ const isActive = (href: string) => {
     <nav
       id="nav-menu"
       class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[50vw] mt-(--nav-height) h-svh translate-x-full flex-col gap-1 divide-y divide-gray-100 bg-white px-6 py-6 shadow-xl transition-transform duration-300
-      md:relative md:gap-8 md:flex md:flex-row md:items-center md:w-auto md:h-auto md:translate-x-0 md:mt-0 md:divide-y-0 md:bg-transparent md:shadow-none"
-    >
+      md:relative md:gap-8 md:flex md:flex-row md:items-center md:w-auto md:h-auto md:translate-x-0 md:mt-0 md:divide-y-0 md:bg-transparent md:shadow-none">
       {links.map((link) => (
         <a
           href={link.href}
@@ -48,8 +52,7 @@ const isActive = (href: string) => {
           class:list={[
             'rounded-lg px-3 py-3 text-base font-semibold transition hover:bg-gray-50 text-center hover:text-accent md:rounded-none md:border-b-2 md:p-0 md:pb-1 md:text-sm md:hover:bg-transparent',
             isActive(link.href) ? 'bg-gray-50 text-accent md:border-accent md:bg-transparent' : 'text-gray-700 md:border-transparent',
-          ]}
-        >
+          ]}>
           {link.label}
         </a>
       ))}
@@ -60,8 +63,7 @@ const isActive = (href: string) => {
       type="button"
       class="group flex h-11 w-11 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 md:hidden"
       aria-label="Ouvrir le menu"
-      aria-expanded="false"
-    >
+      aria-expanded="false">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -71,23 +73,20 @@ const isActive = (href: string) => {
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
-        stroke-linejoin="round"
-      >
+        stroke-linejoin="round">
         <line
           x1="4"
           y1="6"
           x2="20"
           y2="6"
-          class="origin-center transition duration-300 transform-fill group-aria-expanded:translate-y-1.5 group-aria-expanded:rotate-45"
-        ></line>
+          class="origin-center transition duration-300 transform-fill group-aria-expanded:translate-y-1.5 group-aria-expanded:rotate-45"></line>
         <line x1="4" y1="12" x2="20" y2="12" class="origin-center transition duration-300 group-aria-expanded:opacity-0"></line>
         <line
           x1="4"
           y1="18"
           x2="20"
           y2="18"
-          class="origin-center transition duration-300 transform-fill group-aria-expanded:-translate-y-1.5 group-aria-expanded:-rotate-45"
-        ></line>
+          class="origin-center transition duration-300 transform-fill group-aria-expanded:-translate-y-1.5 group-aria-expanded:-rotate-45"></line>
       </svg>
     </button>
   </div>
@@ -108,4 +107,12 @@ const isActive = (href: string) => {
     toggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('overflow-hidden', isOpen);
   });
+
+  // Ombre sous la barre de navigation quand on scrolle
+  const updateHeaderShadow = () => {
+    document.getElementById('site-header')?.toggleAttribute('data-scrolled', window.scrollY > 0);
+  };
+
+  window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+  document.addEventListener('astro:page-load', updateHeaderShadow);
 </script>

@@ -14,7 +14,7 @@ const listUrl = `/biens?transaction=${property.transaction}`;
 ---
 
 <nav aria-label="Fil d'Ariane" class="mb-3 ml-1 text-xs text-primary">
-  <ol class="flex flex-wrap items-center gap-2">
+  <ol class="flex items-center gap-2">
     <li>
       <a href="/" class="hover:underline">
         Accueil
@@ -33,6 +33,8 @@ const listUrl = `/biens?transaction=${property.transaction}`;
       </a>
     </li>
     <li aria-hidden="true">›</li>
-    <li aria-current="page">{property.titre}</li>
+    <li aria-current="page" class="truncate text-gray-500">
+      {property.titre}
+    </li>
   </ol>
 </nav>

@@ -1,13 +1,11 @@
 ---
-
 ---
 
 <button
   id="back-to-top"
   type="button"
   aria-label="Retour en haut de page"
-  class="fixed bottom-6 right-6 z-40 flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-white text-primary border-gray-300 opacity-0 shadow-lg cursor-pointer pointer-events-none transition duration-300 hover:opacity-90"
->
+  class="fixed bottom-6 right-6 z-40 flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-white text-primary border-gray-300 opacity-0 shadow-lg cursor-pointer pointer-events-none transition duration-300 hover:opacity-90 max-lg:[body:has(#contact-box)_&]:hidden">
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="20"
@@ -17,8 +15,7 @@
     stroke="currentColor"
     stroke-width="3"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  >
+    stroke-linejoin="round">
     <path d="M12 19V5"></path>
     <path d="m5 12 7-7 7 7"></path>
   </svg>
