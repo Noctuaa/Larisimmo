@@ -72,7 +72,7 @@
       popovertarget="more-filters"
       :title="buttonText"
       :aria-label="buttonText !== label ? `${label} : ${buttonText}` : undefined"
-      class="field flex w-full items-center gap-2 text-left lg:w-44"
+      class="filter-field flex w-full items-center gap-2 text-left lg:w-44"
     >
       <component :is="icon" v-if="icon" class="size-4 shrink-0" aria-hidden="true" />
       <span class="truncate">{{ buttonText }}</span>

@@ -1,5 +1,6 @@
 ---
 // #region Frontmatter
+import { Mail, Send } from '@lucide/vue';
 import Layout from '@/layouts/Layout.astro';
 import type { Property } from '@/schemas/property';
 import properties from '@/data/biens.json';
@@ -12,55 +13,70 @@ const id = Astro.url.searchParams.get('bien');
 // Sans id, ou avec un id inconnu, on affiche le forumlaire général.
 const property = (properties as Property[]).find((p) => p.id === id);
 
-// .input vient de global.css ; on ajoute ce qu'il faut pour une saisie de texte
-const input = 'field w-full cursor-text bg-white max-md:text-base user-invalid:border-red-500';
-
 // #endregion
 ---
 
 <Layout title="Contact — Larisimmo" description="Contactez l'agence Larisimmo">
   <div class="container pt-[calc(var(--nav-height)+3rem)] pb-12 lg:flex lg:min-h-[80svh] lg:flex-col lg:justify-center">
-    <div class="mx-auto grid max-w-5xl lg:grid-cols-[2fr_3fr]">
-      <div class="flex flex-col justify-center gap-4 rounded-t-2xl bg-primary p-8 text-white lg:my-8 lg:-mr-4 lg:rounded-l-2xl lg:rounded-tr-none lg:p-10 lg:pr-14">
-        <h1 class="text-3xl font-bold">Contactez-nous</h1>
-        <p class="text-white/80">Une question sur un bien ou un projet ? Écrivez-nous.</p>
+    <div class="mx-auto grid max-w-5xl lg:grid-cols-[25rem_35rem]">
+      <div class="flex flex-col gap-15 rounded-t-2xl bg-primary bg-[radial-gradient(circle_at_0%_5%,rgb(from_var(--color-accent)_r_g_b/0.35),transparent_60%)] p-8 text-white lg:my-8 lg:-mr-4 lg:rounded-l-2xl lg:rounded-tr-none lg:p-10 lg:pr-14">
+        <p class="text-lg font-bold">Larisimmo</p>
+
+        <div class="flex flex-col gap-13">
+          <h1 class="text-3xl font-semibold">Contactez-nous</h1>
+          <p class="text-sm text-pretty leading-relaxed text-white/80">
+            Un projet d'achat ou de location, une visite à organiser, une question sur un bien ? Notre équipe vous répond sous 24 heures, du lundi au
+            samedi.
+          </p>
+        </div>
+
+        <!-- Décor : des lettres qui s'envolent (masqué sur mobile) -->
+        <div class="relative mt-auto h-48 max-lg:hidden" aria-hidden="true">
+          <Mail class="absolute bottom-35 left-8 size-10 -rotate-20 stroke-1 text-white/30" />
+          <Mail class="absolute bottom-0 left-2 size-10 -rotate-12 stroke-1 text-white/20" />
+          <Send class="absolute bottom-14 left-24 size-14 rotate-6 stroke-1 text-white/40" />
+          <Mail class="absolute bottom-28 left-48 size-8 rotate-12 stroke-1 text-white/30" />
+          <Mail class="absolute right-2 bottom-8 size-12 -rotate-6 stroke-1 text-white/15" />
+        </div>
       </div>
 
-      <div class="relative rounded-b-2xl bg-white p-6 shadow-xl lg:rounded-2xl lg:p-10">
-        <form id="contact-form" method="post" class="flex flex-col gap-4 text-sm font-semibold text-gray-700">
-          {property ? (
+      <div class="relative rounded-b-2xl bg-white p-6 shadow-xl lg:rounded-2xl lg:p-12">
+        <form id="contact-form" method="post" class="flex flex-col gap-5 text-sm">
+          {property && (
             <div class="rounded-2xl border border-gray-200 bg-white p-4">
-              <p class="font-normal text-gray-500">Votre demande concerne</p>
-              <p class="text-gray-900">
+              <p class="text-gray-500">Votre demande concerne</p>
+              <p class="font-semibold text-gray-900">
                 {property.titre} (réf. {property.id})
               </p>
               <input type="hidden" name="bien" value={property.id} />
             </div>
-          ) : (
-            <label class="flex flex-col gap-1">
-              <span class="field-label text-sm">Sujet</span>
-              <input type="text" name="sujet" required class={input} />
-            </label>
           )}
 
-          <label class="flex flex-col gap-1">
-            <span class="field-label text-sm">Nom</span>
-            <input type="text" name="nom" autocomplete="name" required class={input} />
+          <label class="flex flex-col">
+            <span class="form-label">Nom</span>
+            <input type="text" name="nom" autocomplete="name" placeholder="Votre nom" required class="form-input" />
           </label>
 
-          <label class="flex flex-col gap-1">
-            <span class="field-label text-sm">Email</span>
-            <input type="email" name="email" autocomplete="email" required class={input} />
+          <label class="flex flex-col">
+            <span class="form-label">Email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="Votre adresse email" required class="form-input" />
           </label>
 
-          <label class="flex flex-col gap-1">
-            <span class="field-label text-sm">Message</span>
-            <textarea name="message" rows="5" required class={input}></textarea>
+          <label class="flex flex-col">
+            <span class="form-label">Sujet</span>
+            <input type="text" name="sujet" placeholder="Objet de votre demande" required class="form-input" />
           </label>
 
-          <button type="submit" class="btn btn-primary md:self-end">
+          <label class="flex flex-col">
+            <span class="form-label">Message</span>
+            <textarea name="message" rows="8" placeholder="Comment pouvons-nous vous aider ?" required class="form-input"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary w-full">
             Envoyer
           </button>
+
+          <p class="text-center text-xs text-gray-500">Site de démonstration : aucun message n'est envoyé.</p>
         </form>
       </div>
     </div>
