@@ -4,6 +4,7 @@ import { Mail, Send } from '@lucide/vue';
 import Layout from '@/layouts/Layout.astro';
 import type { Property } from '@/schemas/property';
 import properties from '@/data/biens.json';
+import FormField from '@/components/ui/form/FormField.astro';
 
 // La page lit l'adresse (?bien=1) elle est donc fabriqué à chaque demande.
 export const prerender = false;
@@ -48,29 +49,14 @@ const property = (properties as Property[]).find((p) => p.id === id);
               <p class="font-semibold text-gray-900">
                 {property.titre} (réf. {property.id})
               </p>
-              <input type="hidden" name="bien" value={property.id} />
+              <input type="hidden" name="property" value={property.id} />
             </div>
           )}
 
-          <label class="flex flex-col">
-            <span class="form-label">Nom</span>
-            <input type="text" name="nom" autocomplete="name" placeholder="Votre nom" required class="form-input" />
-          </label>
-
-          <label class="flex flex-col">
-            <span class="form-label">Email</span>
-            <input type="email" name="email" autocomplete="email" placeholder="Votre adresse email" required class="form-input" />
-          </label>
-
-          <label class="flex flex-col">
-            <span class="form-label">Sujet</span>
-            <input type="text" name="sujet" placeholder="Objet de votre demande" required class="form-input" />
-          </label>
-
-          <label class="flex flex-col">
-            <span class="form-label">Message</span>
-            <textarea name="message" rows="8" placeholder="Comment pouvons-nous vous aider ?" required class="form-input"></textarea>
-          </label>
+          <FormField label="Nom" name="name" placeholder="Votre nom" autocomplete="name" />
+          <FormField label="Email" name="email" type="email" placeholder="Votre adresse email" autocomplete="email" />
+          <FormField label="Sujet" name="subject" placeholder="Objet de votre demande" />
+          <FormField label="Message" name="message" placeholder="Comment pouvons-nous vous aider ?" rows={8} />
 
           <button type="submit" class="btn btn-primary w-full">
             Envoyer

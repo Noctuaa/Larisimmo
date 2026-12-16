@@ -1,0 +1,32 @@
+---
+// #region Frontmatter
+
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email';
+  placeholder?: string;
+  autocomplete?: string;
+  rows?: number; // Si présent alors le champ devient un textarea
+}
+
+const { label, name, type = 'text', placeholder, autocomplete, rows } = Astro.props;
+
+const field = `w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-normal text-gray-900 
+  outline-none max-md:text-base placeholder:text-gray-500 focus:border-primary 
+  user-invalid:border-red-500 aria-invalid:border-red-500`;
+
+// #endregion
+---
+
+<div class="flex flex-col gap-2">
+  <label for={name} class="text-sm font-semibold text-gray-900">
+    {label}
+  </label>
+  {rows ? (
+    <textarea id={name} name={name} rows={rows} placeholder={placeholder} required class={field}></textarea>
+  ) : (
+    <input id={name} type={type} name={name} placeholder={placeholder} autocomplete={autocomplete} required class={field} />
+  )}
+  <span class="text-xs text-red-600 empty:hidden" data-error={name}></span>
+</div>
