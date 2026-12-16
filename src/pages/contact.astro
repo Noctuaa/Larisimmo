@@ -1,17 +1,20 @@
 ---
 // #region Frontmatter
 import { Mail, Send } from '@lucide/vue';
+
 import Layout from '@/layouts/Layout.astro';
-import type { Property } from '@/schemas/property';
-import properties from '@/data/biens.json';
 import FormField from '@/components/ui/form/FormField.astro';
 
-// La page lit l'adresse (?bien=1) elle est donc fabriqué à chaque demande.
+import type { Property } from '@/schemas/property';
+
+import properties from '@/data/biens.json';
+
+// La page lit l'adresse (?bien=1) elle est donc fabriquée à chaque demande.
 export const prerender = false;
 
 const id = Astro.url.searchParams.get('bien');
 
-// Sans id, ou avec un id inconnu, on affiche le forumlaire général.
+// Sans id, ou avec un id inconnu, on affiche le formulaire général.
 const property = (properties as Property[]).find((p) => p.id === id);
 
 // #endregion
@@ -41,8 +44,8 @@ const property = (properties as Property[]).find((p) => p.id === id);
         </div>
       </div>
 
-      <div class="relative rounded-b-2xl bg-white p-6 shadow-xl lg:rounded-2xl lg:p-12">
-        <form id="contact-form" method="post" class="flex flex-col gap-5 text-sm">
+      <div class="relative flex flex-col justify-center rounded-b-2xl bg-white p-6 shadow-xl lg:rounded-2xl lg:p-12">
+        <form id="contact-form" novalidate method="post" class="flex flex-col gap-5 text-sm">
           {property && (
             <div class="rounded-2xl border border-gray-200 bg-white p-4">
               <p class="text-gray-500">Votre demande concerne</p>
@@ -64,7 +67,49 @@ const property = (properties as Property[]).find((p) => p.id === id);
 
           <p class="text-center text-xs text-gray-500">Site de démonstration : aucun message n'est envoyé.</p>
         </form>
+
+        <div id="contact-success" role="status" hidden class="flex flex-col items-center gap-3 text-center">
+          <Send class="size-12 stroke-1 text-accent" />
+          <p class="text-lg font-bold text-gray-900">Message envoyé (démo)</p>
+          <p class="text-sm text-gray-500">Aucun message n'a réellement été envoyé.</p>
+        </div>
       </div>
     </div>
   </div>
 </Layout>
+
+<script>
+  import { contactSchema } from '@/schemas/contact';
+
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('#contact-form');
+    const success = document.querySelector<HTMLElement>('#contact-success');
+    if (!form || !success) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      // On efface les anciennes erreurs
+      form.querySelectorAll('[data-error]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+
+      const result = contactSchema.safeParse(Object.fromEntries(new FormData(form)));
+
+      if (!result.success) {
+        for (const issue of result.error.issues) {
+          const name = String(issue.path[0]);
+          const error = form.querySelector(`[data-error="${name}"]`);
+          if (error) error.textContent = issue.message;
+          form.querySelector(`[name="${name}"]`)?.setAttribute('aria-invalid', 'true');
+        }
+        // On place le curseur sur le premier champ en erreur
+        form.querySelector<HTMLElement>('[aria-invalid]')?.focus();
+        return;
+      }
+
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+    });
+  });
+</script>
