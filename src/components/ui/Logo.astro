@@ -3,16 +3,19 @@
 
 interface Props {
   light?: boolean;
+  sm?: boolean;
 }
 
-const { light = false } = Astro.props;
+const { light = false, sm = false } = Astro.props;
 
 const { src, color } = light ? { src: '/images/larisimmo-light.svg', color: 'text-white' } : { src: '/images/larisimmo.svg', color: 'text-primary' };
+
+const { logoSize, textSize } = sm ? { logoSize: 32, textSize: 'text-base' } : { logoSize: 40, textSize: 'text-xl' };
 
 // #endregion
 ---
 
 <a href="/" class:list={['flex items-center gap-3', color]}>
-  <img src={src} alt="" width="40" height="40" />
-  <span class="text-xl font-bold">Larisimmo</span>
+  <img src={src} alt="" width={logoSize} height={logoSize} />
+  <span class:list={['font-bold', textSize]}>Larisimmo</span>
 </a>
