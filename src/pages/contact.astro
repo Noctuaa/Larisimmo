@@ -3,6 +3,7 @@
 import { Mail, Send } from '@lucide/vue';
 
 import Layout from '@/layouts/Layout.astro';
+import Logo from '@/components/ui/Logo.astro';
 import FormField from '@/components/ui/form/FormField.astro';
 
 import type { Property } from '@/schemas/property';
@@ -24,7 +25,7 @@ const property = (properties as Property[]).find((p) => p.id === id);
   <div class="container pt-[calc(var(--nav-height)+3rem)] pb-12 lg:flex lg:min-h-[80svh] lg:flex-col lg:justify-center">
     <div class="mx-auto grid max-w-5xl lg:grid-cols-[25rem_35rem]">
       <div class="flex flex-col gap-15 rounded-t-2xl bg-primary bg-[radial-gradient(circle_at_0%_5%,rgb(from_var(--color-accent)_r_g_b/0.35),transparent_60%)] p-8 text-white lg:my-8 lg:-mr-4 lg:rounded-l-2xl lg:rounded-tr-none lg:p-10 lg:pr-14">
-        <p class="text-lg font-bold">Larisimmo</p>
+        <Logo light />
 
         <div class="flex flex-col gap-13">
           <h1 class="text-3xl font-semibold">Contactez-nous</h1>

@@ -1,9 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
-    <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
-    </style>
-</svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="128" height="128" version="1.1" viewBox="0 0 33.867 33.867" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g><g><rect width="33.867" height="33.867" rx="5.2917" ry="5.2917" fill="#15224e" stroke-miterlimit="37.9" stroke-width=".26458"/></g><g transform="matrix(1.1103 0 0 1.1103 -2.556 -4.9975)"><path d="m22.588 7.9619-2.5184 1.6165v17.843h2.497l0.0093-12.734 3.8542-2.6306v-1.6292zm-3.3702 2.1629-1.4242 0.91397v16.383h1.4242zm8.8492 1.9321-4.6273 3.1582v4.5673l-0.0056 7.6391h4.6329z" fill="#fff" stroke-miterlimit="37.9" stroke-width=".24761"/></g><g transform="translate(0 -1.9729)"><g><rect x="12.067" y="22.539" width="1.617" height="1.617" fill="#fff" stroke-miterlimit="37.9" stroke-width=".2073"/></g><g fill="#fff" stroke-miterlimit="37.9"><path d="m8.2698 24.317v3.1047h1.8092v-3.1047zm2.4603-7.1897-5.842 4.376v5.9185h1.6237v-5.0979l4.2189-3.1595 4.2395 3.1755v5.0819h1.6025v-5.9185l-1.279-0.95808v-2.3446h-1.4351v1.2697z" stroke-width=".28052"/><rect transform="translate(-.00016696)" x="3.9335" y="30.801" width="13" height="1.1963" ry=".59815" stroke-width=".14907"/><rect transform="translate(-.00016696)" x="3.9335" y="28.512" width="26" height="1.1963" ry=".59815" stroke-width=".21081"/></g></g></g></svg>

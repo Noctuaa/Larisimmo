@@ -1,4 +1,7 @@
 ---
+// #region Astro Frontmatter
+import Logo from '@/components/ui/Logo.astro';
+
 const year = new Date().getFullYear();
 
 const navLinks = [
@@ -13,14 +16,13 @@ const resourceLinks = [
   { label: "Voir l'admin démo", href: '/admin' },
   { label: 'Mentions légales', href: '/mentions-legales' },
 ];
+// #endregion
 ---
 
 <footer class="border-t border-white/10 bg-primary">
   <div class="container flex flex-col gap-10 py-16 text-sm text-gray-300 lg:flex-row lg:justify-between">
     <div class="flex max-w-md flex-col gap-4 lg:w-md">
-      <a href="/" class="text-xl font-bold text-white">
-        Larisimmo
-      </a>
+      <Logo light />
       <p>On vous accompagne dans l'achat ou la location, pour tous types de biens, partout en France.</p>
     </div>
 
